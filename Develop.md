@@ -57,3 +57,67 @@ yield return context.UserRequest.Request(request, "Your description");
 - A dialog will popup.
 - If the user click on `Confirm`, `request.Succeed` will be `true`, vice versa.
 - Check the `request.Succeed`, if `true`, then user's data will be filled in `request.Object`.
+
+## How to show some message to user?
+```
+context.MessageBox.ShowMessage("Your message");
+```
+
+## How to operate on chart?
+- Please note, although you can directly visit chart data via
+```
+context.TunerManager.TapNoteManager.TapNote
+context.TunerManager.HoldNoteManager.HoldNote
+context.TunerManager.BpmManager.Bpm
+context.TunerManager.CameraManager.Horizontal
+context.TunerManager.CameraManager.Vertical
+context.TunerManager.CameraManager.Rotation
+context.TunerManager.ScrollManager.Scroll
+```
+- You are not recommend to change value directly, although the game logic changes directly, the UI may not update and display old data.
+- You are recommend to call methods in `context.OperationManager` to modify chart safe and sound.
+- Add Element
+```
+[ElementClass] element = new [ElementClass]()
+{
+  Time = 100 (Example)
+};
+context.OperationManager.Add[ElementClass](element);
+```
+For example:
+```
+Lanotalium.Chart.LanotaTapNote New = new Lanotalium.Chart.LanotaTapNote()
+{
+    Type = 0,
+    Time = 10,
+    Degree = 30,
+    Size = 0
+};
+OperationManager.AddTapNote(New);
+```
+- Modify Element
+```
+context.OperationManager.Set[ElementClass][ElementField](element, value);
+```
+For example:
+```
+foreach (LanotaTapNote tap in context.TunerManager.TapNoteManager.TapNote)
+{
+    context.OperationManager.SetTapNoteTime(tap, tap.Time + 1);
+}
+```
+- Delete Element
+```
+context.OperationManager.Delete[ElementClass](element);
+```
+For example:
+```
+context.OperationManager.DeleteTapNote(tap);
+```
+- Special Properties
+```
+context.OperationManager.SelectedTapNote
+context.OperationManager.SelectedHoldNote
+context.OperationManager.SelectedMotions
+```
+These can be used to get current selected objects.
