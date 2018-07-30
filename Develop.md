@@ -33,6 +33,22 @@ public class MyPluginRequest
     public float MyRequestData1;
 }
 ```
+  - Advanced
+    - Use `Name` Attribute to display the name you set instead of field name.
+```
+    [Name("Your field name")]
+    public float MyRequestData1;
+```
+    - Use `Default` Attribute to set an default value to the field.
+```
+    [Default(5.5)]
+    public float MyRequestData1;
+```
+    - Use `Range` Attribute to validate user's input when field is `int` and `float`.
+```
+    [Range(1,10)]
+    public float MyRequestData1;
+```
 - Call the request
 ```
 Request<MyPluginRequest> request = new Request<MyPluginRequest>();
